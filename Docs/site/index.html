@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#22223b">
+  <meta name="theme-color" content="#fbfaf7">
   <title>IUGraphic GX1 · Documentación</title>
   <link rel="stylesheet" href="styles.css">
   <script src="playground.js" defer></script>
@@ -11,19 +11,23 @@
 </head>
 <body>
   <header class="topbar">
-    <button class="menu-toggle" id="menu-toggle" aria-label="Abrir navegación" aria-expanded="false">☰</button>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Abrir navegación" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
     <a class="brand" href="#page=README.md" aria-label="IUGraphic documentación, inicio">
-      <span class="brand-mark" aria-hidden="true">IG</span>
+      <svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true"><rect x="1" y="1" width="34" height="34" rx="7"/><path d="M10 23V13h5v10M19 23V13h7v4h-7"/></svg>
       <span><strong>IUGraphic</strong><small>GX1 · Manual</small></span>
     </a>
     <div class="topbar-note"><span class="status-dot"></span> Documentación estática · sin dependencias</div>
-    <a class="topbar-lab" href="#laboratorio">Abrir laboratorio <span aria-hidden="true">↗</span></a>
+    <a class="topbar-lab" href="#laboratorio">Abrir laboratorio
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+    </a>
   </header>
 
   <div class="layout">
     <aside class="sidebar" id="sidebar" aria-label="Navegación de documentación">
       <label class="search-wrap" for="page-search">
-        <span aria-hidden="true">⌕</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg>
         <input id="page-search" type="search" placeholder="Buscar en toda la documentación…" autocomplete="off">
         <kbd>/</kbd>
       </label>
@@ -45,13 +49,20 @@
             <span class="rail-kicker">GX1</span>
             <strong>Hecho para Pygame</strong>
             <p>ZML y ZSS describen interfaces; Python conserva la lógica y los eventos.</p>
-            <a href="#page=guia/introduccion.md">Entender el motor <span>→</span></a>
+            <a href="#page=guia/introduccion.md">Entender el motor
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5"/></svg>
+            </a>
           </div>
-          <div class="rail-note"><span class="note-mark">i</span><p>La sintaxis recuerda a CSS, pero ZSS tiene su propio conjunto de reglas.</p></div>
+          <div class="rail-note">
+            <svg class="note-mark" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 9v5M10 6v.5"/></svg>
+            <p>La sintaxis recuerda a CSS, pero ZSS tiene su propio conjunto de reglas.</p>
+          </div>
         </aside>
       </div>
       <nav class="page-nav" id="page-nav" aria-label="Navegación entre páginas"></nav>
-      <footer class="site-footer"><span>IUGraphic GX1</span><span>Documentación estática · Español</span><a href="#page=guia/introduccion.md">Acerca del motor ↗</a></footer>
+      <footer class="site-footer"><span>IUGraphic GX1</span><span>Documentación estática · Español</span><a href="#page=guia/introduccion.md">Acerca del motor
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+      </a></footer>
 
       <section class="lab-view" id="laboratorio" hidden>
         <div class="lab-intro">
@@ -66,17 +77,26 @@
           <span class="lab-file"><span class="file-dot"></span> Editor de interfaz</span>
           <div class="lab-actions">
             <button class="button button-quiet" id="reset-playground" type="button">Restaurar ejemplo</button>
-            <button class="button button-run" id="render-playground" type="button"><span aria-hidden="true">▶</span> Renderizar</button>
+            <button class="button button-run" id="render-playground" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7Z"/></svg>
+              Renderizar
+            </button>
           </div>
         </div>
         <div class="workbench">
           <div class="editors">
             <label class="editor-panel" for="zml-editor">
-              <span class="editor-heading"><span class="file-icon">&lt;/&gt;</span> estructura.zml <small>XML sencillo</small></span>
+              <span class="editor-heading">
+                <svg class="file-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></svg>
+                estructura.zml <small>XML sencillo</small>
+              </span>
               <textarea id="zml-editor" spellcheck="false" aria-label="Editor ZML"></textarea>
             </label>
             <label class="editor-panel" for="zss-editor">
-              <span class="editor-heading"><span class="file-icon">✳</span> tema.zss <small>reglas compatibles</small></span>
+              <span class="editor-heading">
+                <svg class="file-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>
+                tema.zss <small>reglas compatibles</small>
+              </span>
               <textarea id="zss-editor" spellcheck="false" aria-label="Editor ZSS"></textarea>
             </label>
           </div>
@@ -87,9 +107,11 @@
           </section>
         </div>
         <div class="compat-note">
-          <span class="compat-icon">≋</span>
+          <svg class="compat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8c2-3 4 3 6 0s4 3 6 0 4 0 4 0M4 16c2-3 4 3 6 0s4 3 6 0 4 0 4 0"/></svg>
           <div><strong>Una maqueta, no el motor.</strong><p>Este modelo cubre una selección de XML, selectores simples, geometría, grid, texto, color, bordes y bisel. No ejecuta Python, Pygame, callbacks, eventos, imágenes ni canvas. No ofrece paridad completa: el layout y el dibujo pueden diferir del GX1 real. Para ejecutar GX1 se necesita un runtime compatible o un port completo a JavaScript.</p></div>
-          <a href="#page=referencia/zss.md">Ver límites del ZSS <span>→</span></a>
+          <a href="#page=referencia/zss.md">Ver límites del ZSS
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5"/></svg>
+          </a>
         </div>
         <p class="lab-source">Ejemplo visual inspirado en <code>examples/minecraft_inventory/</code>; los archivos originales no se cargan ni se modifican.</p>
       </section>

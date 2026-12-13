@@ -2,17 +2,17 @@
   "use strict";
 
   const pages = [
-    { group: "Empieza aquí", title: "Documentación", path: "README.md", icon: "⌂" },
-    { group: "Empieza aquí", title: "Introducción y arquitectura", path: "guia/introduccion.md", icon: "01" },
-    { group: "Empieza aquí", title: "Instalación y primera pantalla", path: "guia/instalacion.md", icon: "02" },
-    { group: "Guías", title: "Sintaxis y árbol ZML", path: "guia/zml.md", icon: "03" },
-    { group: "Guías", title: "Solución de problemas", path: "guia/diagnostico.md", icon: "04" },
-    { group: "Referencia", title: "ZSS: selectores y propiedades", path: "referencia/zss.md", icon: "R1" },
-    { group: "Referencia", title: "Layouts y unidades", path: "referencia/layouts.md", icon: "R2" },
-    { group: "Referencia", title: "Etiquetas y widgets", path: "referencia/componentes.md", icon: "R3" },
-    { group: "Referencia", title: "API, eventos y callbacks", path: "referencia/api.md", icon: "R4" },
-    { group: "Tutoriales", title: "Inventario de Minecraft", path: "tutoriales/inventario.md", icon: "T1" },
-    { group: "Prueba", title: "Laboratorio ZML / ZSS", path: "laboratorio", icon: "▶" }
+    { group: "Empieza aquí", title: "Documentación", path: "README.md", icon: "home" },
+    { group: "Empieza aquí", title: "Introducción y arquitectura", path: "guia/introduccion.md", icon: "guide" },
+    { group: "Empieza aquí", title: "Instalación y primera pantalla", path: "guia/instalacion.md", icon: "install" },
+    { group: "Guías", title: "Sintaxis y árbol ZML", path: "guia/zml.md", icon: "code" },
+    { group: "Guías", title: "Solución de problemas", path: "guia/diagnostico.md", icon: "diagnostic" },
+    { group: "Referencia", title: "ZSS: selectores y propiedades", path: "referencia/zss.md", icon: "reference" },
+    { group: "Referencia", title: "Layouts y unidades", path: "referencia/layouts.md", icon: "layout" },
+    { group: "Referencia", title: "Etiquetas y widgets", path: "referencia/componentes.md", icon: "components" },
+    { group: "Referencia", title: "API, eventos y callbacks", path: "referencia/api.md", icon: "api" },
+    { group: "Tutoriales", title: "Inventario de Minecraft", path: "tutoriales/inventario.md", icon: "tutorial" },
+    { group: "Prueba", title: "Laboratorio ZML / ZSS", path: "laboratorio", icon: "lab" }
   ];
 
   const nav = document.getElementById("nav-groups");
@@ -32,6 +32,23 @@
   const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
   })[char]);
+
+  function navIcon(name) {
+    const icons = {
+      home: "<path d=\"M3 11l9-7 9 7M5 10v10h5v-6h6v6h3V10\"/>",
+      guide: "<path d=\"M4 5h6a3 3 0 0 1 3 3v11a3 3 0 0 0-3-3H4Z M20 5h-4a3 3 0 0 0-3 3v11a3 3 0 0 1 3-3h4Z\"/>",
+      install: "<path d=\"M12 3v12M7 10l5 5 5-5M5 21h14\"/>",
+      code: "<path d=\"m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14\"/>",
+      diagnostic: "<path d=\"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM12 8v5M12 16v.5\"/>",
+      reference: "<path d=\"M5 3h14v18H5ZM8 7h8M8 11h8M8 15h5\"/>",
+      layout: "<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M9 4v16M9 10h12\"/>",
+      components: "<rect x=\"3\" y=\"3\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"14\" y=\"14\" width=\"7\" height=\"7\" rx=\"1\"/>",
+      api: "<path d=\"M8 7 3 12l5 5M16 7l5 5-5 5M14 4l-4 16\"/>",
+      tutorial: "<path d=\"M3 6h18v12H3ZM7 10h10M7 14h6\"/>",
+      lab: "<path d=\"M9 3h6M10 3v5l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M8 15h8\"/>"
+    };
+    return `<svg viewBox="0 0 24 24" aria-hidden="true">${icons[name] || icons.reference}</svg>`;
+  }
 
   function safeLink(raw, currentPath) {
     const target = raw.trim();
@@ -379,7 +396,7 @@
         link.href = page.path === "laboratorio" ? "#laboratorio" : `#page=${encodeURIComponent(page.path)}`;
         link.dataset.path = page.path;
         if (page.path === activePath) link.setAttribute("aria-current", "page");
-        link.innerHTML = `<span class="nav-icon" aria-hidden="true">${escapeHtml(page.icon)}</span><span>${escapeHtml(page.title)}</span>`;
+        link.innerHTML = `<span class="nav-icon" aria-hidden="true">${navIcon(page.icon)}</span><span>${escapeHtml(page.title)}</span>`;
         section.append(link);
       }
       nav.append(section);
@@ -415,12 +432,12 @@
       const markdown = await loadMarkdown(path);
       if (requestId !== loadSequence) return;
       article.innerHTML = renderMarkdown(markdown, path);
-      article.insertAdjacentHTML("beforeend", `<p class="source-link"><a href="../${escapeHtml(path)}">Abrir el Markdown de esta página ↗</a></p>`);
+      article.insertAdjacentHTML("beforeend", `<p class="source-link"><a href="../${escapeHtml(path)}">Abrir el Markdown de esta página</a></p>`);
       const index = pages.filter((entry) => entry.path !== "laboratorio").findIndex((entry) => entry.path === path);
       const docs = pages.filter((entry) => entry.path !== "laboratorio");
       const previous = docs[index - 1];
       const next = docs[index + 1];
-      pageNav.innerHTML = `${previous ? `<a href="#page=${encodeURIComponent(previous.path)}"><span>← ANTERIOR</span><strong>${escapeHtml(previous.title)}</strong></a>` : "<span></span>"}${next ? `<a href="#page=${encodeURIComponent(next.path)}"><span>SIGUIENTE →</span><strong>${escapeHtml(next.title)}</strong></a>` : ""}`;
+      pageNav.innerHTML = `${previous ? `<a href="#page=${encodeURIComponent(previous.path)}"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M10 7l-5 5 5 5"/></svg> ANTERIOR</span><strong>${escapeHtml(previous.title)}</strong></a>` : "<span></span>"}${next ? `<a href="#page=${encodeURIComponent(next.path)}"><span>SIGUIENTE <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5"/></svg></span><strong>${escapeHtml(next.title)}</strong></a>` : ""}`;
     } catch (error) {
       if (requestId !== loadSequence) return;
       article.innerHTML = `<div class="error-card"><strong>No se pudo cargar esta guía.</strong><p>${escapeHtml(error.message)} Comprueba la publicación de Pages; para desarrollo local, sirve la raíz del proyecto y vuelve a cargar.</p></div>`;
