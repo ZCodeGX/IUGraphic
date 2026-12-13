@@ -1,0 +1,66 @@
+<zml>
+  <style src="inventory.zss"/>
+
+  <div id="title-bar">
+    <label id="title" text="IUGraphic - Minecraft Inventory"/>
+  </div>
+
+  <div id="panel">
+    <div id="panel-inner">
+      <div id="armor-strip">
+        <div class="armor-slot armor-slot-1 slot"><div class="piece helmet-outer"/><div class="piece helmet-inner"/><div class="piece helmet-eye"/></div>
+        <div class="armor-slot armor-slot-2 slot"><div class="piece chest-outer"/><div class="piece chest-highlight"/></div>
+        <div class="armor-slot armor-slot-3 slot"><div class="piece legs-top"/><div class="piece legs-left"/><div class="piece legs-right"/></div>
+        <div class="armor-slot armor-slot-4 slot"><div class="piece boots-left"/><div class="piece boots-right"/><div class="piece boots-highlight"/></div>
+      </div>
+
+      <div id="character">
+        <div class="piece hair-back"/><div class="piece hair-left"/><div class="piece hair-right"/>
+        <div class="piece face"/><div class="piece face-band"/>
+        <div class="piece eye-left"/><div class="piece eye-right"/>
+        <div class="piece pupil-left"/><div class="piece pupil-right"/>
+        <div class="piece nose"/><div class="piece mouth"/>
+        <div class="piece shirt"/><div class="piece shirt-shade"/>
+        <div class="piece arm-left"/><div class="piece arm-left-shade"/>
+        <div class="piece arm-right"/><div class="piece arm-right-shade"/>
+        <div class="piece trouser-left"/><div class="piece trouser-right"/>
+        <div class="piece trouser-shadow-left"/><div class="piece trouser-shadow-right"/>
+      </div>
+
+      <label id="crafting-label" x="274" y="8" width="160" height="28" text="Crafting"/>
+      <div id="crafting-grid">
+        <div class="slot crafting-slot"/><div class="slot crafting-slot"/>
+        <div class="slot crafting-slot"/><div class="slot crafting-slot"/>
+      </div>
+
+      <div id="crafting-arrow">
+        <div class="piece arrow-left"/><div class="piece arrow-mid"/><div class="piece arrow-tip-top"/>
+        <div class="piece arrow-tip-mid"/><div class="piece arrow-tip-low"/>
+      </div>
+      <div id="output-slot" class="slot"/>
+
+      <div id="trash-slot" class="slot">
+        <div class="piece trash-lid"/><div class="piece trash-lid-top"/>
+        <div class="piece trash-body"/><div class="piece trash-line-left"/><div class="piece trash-line-right"/>
+      </div>
+
+      <div id="inventory-grid" class="grid">
+        <div class="slot inventory-slot"/><div class="slot inventory-slot"/><div class="slot inventory-slot"/>
+        <div class="slot inventory-slot"/><div class="slot inventory-slot"/><div class="slot inventory-slot"/>
+        <div class="slot inventory-slot"/><div class="slot inventory-slot"/><div class="slot inventory-slot"/>
+        <div class="slot inventory-slot"/><div class="slot inventory-slot"/><div class="slot inventory-slot"/>
+        <div class="slot inventory-slot"/><div class="slot inventory-slot"/><div class="slot inventory-slot"/>
+        <div class="slot inventory-slot"/><div class="slot inventory-slot"/><div class="slot inventory-slot"/>
+        <div class="slot inventory-slot"/><div class="slot inventory-slot"/><div class="slot inventory-slot"/>
+        <div class="slot inventory-slot"/><div class="slot inventory-slot"/><div class="slot inventory-slot"/>
+        <div class="slot inventory-slot"/><div class="slot inventory-slot"/><div class="slot inventory-slot"/>
+      </div>
+
+      <div id="hotbar" class="grid">
+        <div class="slot hotbar-slot"/><div class="slot hotbar-slot"/><div class="slot hotbar-slot"/>
+        <div class="slot hotbar-slot"/><div class="slot hotbar-slot"/><div class="slot hotbar-slot"/>
+        <div class="slot hotbar-slot"/><div class="slot hotbar-slot"/><div class="slot hotbar-slot"/>
+      </div>
+    </div>
+  </div>
+</zml>

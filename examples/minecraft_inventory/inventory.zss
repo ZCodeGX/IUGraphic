@@ -1,0 +1,208 @@
+zml {
+  width: 100%;
+  height: 100%;
+  bg: #30344f;
+}
+
+#title-bar {
+  x: 0px;
+  y: 0px;
+  width: 600px;
+  height: 68px;
+  bg: #30344f;
+  position: absolute;
+}
+
+#title {
+  x: 0px;
+  y: 8px;
+  width: 600px;
+  height: 44px;
+  font-family: monospace;
+  font-size: 20px;
+  font-bold: true;
+  color: #f3f3f3;
+  text-align: center;
+  valign: middle;
+}
+
+.piece {
+  position: absolute;
+}
+
+#panel {
+  x: 30px;
+  y: 68px;
+  width: 560px;
+  height: 488px;
+  bg: #373737;
+  position: absolute;
+}
+
+#panel-inner {
+  x: 16px;
+  y: 16px;
+  width: 528px;
+  height: 472px;
+  bg: #c6c6c6;
+  position: absolute;
+  border-top: 2px #ffffff;
+  border-left: 2px #ffffff;
+  border-right: 2px #555555;
+  border-bottom: 2px #555555;
+}
+
+.slot {
+  bg: #8b8b8b;
+  border: 4px #363636;
+  bevel: sunken;
+}
+
+#armor-strip {
+  x: 0px;
+  y: 4px;
+  width: 60px;
+  height: 240px;
+  position: absolute;
+}
+
+.armor-slot {
+  x: 0px;
+  width: 60px;
+  height: 60px;
+  position: absolute;
+}
+.armor-slot-1 { y: 0px; }
+.armor-slot-2 { y: 60px; }
+.armor-slot-3 { y: 120px; }
+.armor-slot-4 { y: 180px; }
+
+.helmet-outer { x: 16px; y: 14px; width: 28px; height: 28px; bg: #343434; }
+.helmet-inner { x: 20px; y: 18px; width: 20px; height: 20px; bg: #8b8b8b; }
+.helmet-eye { x: 20px; y: 24px; width: 20px; height: 4px; bg: #343434; }
+.chest-outer { x: 16px; y: 14px; width: 28px; height: 32px; bg: #343434; }
+.chest-highlight { x: 20px; y: 18px; width: 20px; height: 4px; bg: #b9b9b9; }
+.legs-top { x: 18px; y: 12px; width: 24px; height: 8px; bg: #343434; }
+.legs-left { x: 18px; y: 20px; width: 8px; height: 26px; bg: #343434; }
+.legs-right { x: 34px; y: 20px; width: 8px; height: 26px; bg: #343434; }
+.boots-left { x: 20px; y: 14px; width: 8px; height: 34px; bg: #343434; }
+.boots-right { x: 32px; y: 14px; width: 8px; height: 34px; bg: #343434; }
+.boots-highlight { x: 22px; y: 18px; width: 2px; height: 20px; bg: #b9b9b9; }
+
+#character {
+  x: 80px;
+  y: 58px;
+  width: 172px;
+  height: 232px;
+  position: absolute;
+  bg: #000000;
+}
+.hair-back { x: 36px; y: 32px; width: 74px; height: 22px; bg: #241813; }
+.hair-left { x: 36px; y: 50px; width: 14px; height: 44px; bg: #3f291c; }
+.hair-right { x: 98px; y: 50px; width: 12px; height: 44px; bg: #3f291c; }
+.face { x: 48px; y: 52px; width: 50px; height: 42px; bg: #80593d; }
+.face-band { x: 48px; y: 52px; width: 50px; height: 8px; bg: #64472f; }
+.eye-left { x: 56px; y: 68px; width: 10px; height: 8px; bg: #3e5ca1; }
+.eye-right { x: 80px; y: 68px; width: 10px; height: 8px; bg: #3e5ca1; }
+.pupil-left { x: 60px; y: 68px; width: 4px; height: 8px; bg: #1e1b18; }
+.pupil-right { x: 84px; y: 68px; width: 4px; height: 8px; bg: #1e1b18; }
+.nose { x: 70px; y: 78px; width: 8px; height: 8px; bg: #69422d; }
+.mouth { x: 64px; y: 88px; width: 20px; height: 4px; bg: #593425; }
+.shirt { x: 54px; y: 90px; width: 64px; height: 60px; bg: #057070; }
+.shirt-shade { x: 62px; y: 90px; width: 46px; height: 60px; bg: #008080; }
+.arm-left { x: 36px; y: 106px; width: 24px; height: 52px; bg: #80593d; }
+.arm-left-shade { x: 36px; y: 108px; width: 8px; height: 38px; bg: #704d35; }
+.arm-right { x: 112px; y: 106px; width: 24px; height: 52px; bg: #80593d; }
+.arm-right-shade { x: 128px; y: 108px; width: 8px; height: 38px; bg: #704d35; }
+.trouser-left { x: 62px; y: 148px; width: 24px; height: 70px; bg: #231d68; }
+.trouser-right { x: 90px; y: 148px; width: 22px; height: 70px; bg: #282276; }
+.trouser-shadow-left { x: 62px; y: 210px; width: 24px; height: 10px; bg: #1c1b55; }
+.trouser-shadow-right { x: 90px; y: 210px; width: 22px; height: 10px; bg: #1f1d5b; }
+
+#crafting-label {
+  font-family: monospace;
+  font-size: 24px;
+  font-bold: true;
+  color: #323232;
+  text-align: left;
+  valign: top;
+}
+
+#crafting-grid {
+  x: 274px;
+  y: 40px;
+  width: 124px;
+  height: 122px;
+  display: grid;
+  cols: 2;
+  rows: 2;
+  cell-width: 62px;
+  cell-height: 61px;
+  gap: 0px;
+  position: absolute;
+}
+.crafting-slot { width: 62px; height: 61px; }
+
+#crafting-arrow {
+  x: 404px;
+  y: 72px;
+  width: 58px;
+  height: 52px;
+  position: absolute;
+}
+.arrow-left { x: 0px; y: 12px; width: 34px; height: 28px; bg: #646464; }
+.arrow-mid { x: 34px; y: 12px; width: 10px; height: 28px; bg: #646464; }
+.arrow-tip-top { x: 44px; y: 6px; width: 14px; height: 20px; bg: #646464; }
+.arrow-tip-mid { x: 50px; y: 16px; width: 8px; height: 20px; bg: #646464; }
+.arrow-tip-low { x: 44px; y: 26px; width: 14px; height: 20px; bg: #646464; }
+
+#output-slot {
+  x: 468px;
+  y: 74px;
+  width: 60px;
+  height: 62px;
+  position: absolute;
+}
+
+#trash-slot {
+  x: 204px;
+  y: 124px;
+  width: 60px;
+  height: 60px;
+  position: absolute;
+}
+.trash-lid { x: 16px; y: 14px; width: 28px; height: 4px; bg: #343434; }
+.trash-lid-top { x: 22px; y: 8px; width: 16px; height: 4px; bg: #343434; }
+.trash-body { x: 18px; y: 18px; width: 24px; height: 26px; bg: #343434; }
+.trash-line-left { x: 24px; y: 22px; width: 2px; height: 16px; bg: #b9b9b9; }
+.trash-line-right { x: 34px; y: 22px; width: 2px; height: 16px; bg: #b9b9b9; }
+
+#inventory-grid {
+  x: 0px;
+  y: 292px;
+  width: 552px;
+  height: 180px;
+  display: grid;
+  cols: 9;
+  rows: 3;
+  cell-width: 61px;
+  cell-height: 61px;
+  gap: 0px;
+  position: absolute;
+}
+.inventory-slot { width: 61px; height: 61px; }
+
+#hotbar {
+  x: 0px;
+  y: 432px;
+  width: 552px;
+  height: 40px;
+  display: grid;
+  cols: 9;
+  rows: 1;
+  cell-width: 61px;
+  cell-height: 62px;
+  gap: 0px;
+  position: absolute;
+}
+.hotbar-slot { width: 61px; height: 40px; }

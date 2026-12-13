@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#22223b">
+  <title>IUGraphic GX1 · Documentación</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="playground.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <button class="menu-toggle" id="menu-toggle" aria-label="Abrir navegación" aria-expanded="false">☰</button>
+    <a class="brand" href="#page=README.md" aria-label="IUGraphic documentación, inicio">
+      <span class="brand-mark" aria-hidden="true">IG</span>
+      <span><strong>IUGraphic</strong><small>GX1 · Manual</small></span>
+    </a>
+    <div class="topbar-note"><span class="status-dot"></span> Documentación estática · sin dependencias</div>
+    <a class="topbar-lab" href="#laboratorio">Abrir laboratorio <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Navegación de documentación">
+      <label class="search-wrap" for="page-search">
+        <span aria-hidden="true">⌕</span>
+        <input id="page-search" type="search" placeholder="Buscar en toda la documentación…" autocomplete="off">
+        <kbd>/</kbd>
+      </label>
+      <nav id="nav-groups"></nav>
+      <div class="sidebar-foot">
+        <span class="side-swatch"></span>
+        <div><strong>Motor Pygame</strong><small>Vista web solo parcial</small></div>
+      </div>
+    </aside>
+
+    <main class="content" id="content">
+      <div class="breadcrumbs" id="breadcrumbs"><span>Documentación</span><span aria-hidden="true">/</span><span id="crumb-current">Inicio</span></div>
+      <div class="article-shell">
+        <article class="article" id="article" aria-live="polite">
+          <div class="loading-state"><span class="loader"></span> Cargando guía…</div>
+        </article>
+        <aside class="article-rail" aria-label="Sobre esta guía">
+          <div class="rail-card">
+            <span class="rail-kicker">GX1</span>
+            <strong>Hecho para Pygame</strong>
+            <p>ZML y ZSS describen interfaces; Python conserva la lógica y los eventos.</p>
+            <a href="#page=guia/introduccion.md">Entender el motor <span>→</span></a>
+          </div>
+          <div class="rail-note"><span class="note-mark">i</span><p>La sintaxis recuerda a CSS, pero ZSS tiene su propio conjunto de reglas.</p></div>
+        </aside>
+      </div>
+      <nav class="page-nav" id="page-nav" aria-label="Navegación entre páginas"></nav>
+      <footer class="site-footer"><span>IUGraphic GX1</span><span>Documentación estática · Español</span><a href="#page=guia/introduccion.md">Acerca del motor ↗</a></footer>
+
+      <section class="lab-view" id="laboratorio" hidden>
+        <div class="lab-intro">
+          <div>
+            <div class="eyebrow"><span class="status-dot"></span> Experimento en el navegador</div>
+            <h1>Laboratorio <span>ZML / ZSS</span></h1>
+            <p>Prueba una maqueta de inventario con un modelo de compatibilidad JavaScript limitado. GitHub Pages no ejecuta Python ni Pygame.</p>
+          </div>
+          <div class="lab-badge">VISTA PREVIA<br><strong>COMPATIBILIDAD PARCIAL</strong></div>
+        </div>
+        <div class="lab-toolbar">
+          <span class="lab-file"><span class="file-dot"></span> Editor de interfaz</span>
+          <div class="lab-actions">
+            <button class="button button-quiet" id="reset-playground" type="button">Restaurar ejemplo</button>
+            <button class="button button-run" id="render-playground" type="button"><span aria-hidden="true">▶</span> Renderizar</button>
+          </div>
+        </div>
+        <div class="workbench">
+          <div class="editors">
+            <label class="editor-panel" for="zml-editor">
+              <span class="editor-heading"><span class="file-icon">&lt;/&gt;</span> estructura.zml <small>XML sencillo</small></span>
+              <textarea id="zml-editor" spellcheck="false" aria-label="Editor ZML"></textarea>
+            </label>
+            <label class="editor-panel" for="zss-editor">
+              <span class="editor-heading"><span class="file-icon">✳</span> tema.zss <small>reglas compatibles</small></span>
+              <textarea id="zss-editor" spellcheck="false" aria-label="Editor ZSS"></textarea>
+            </label>
+          </div>
+          <section class="preview-panel" aria-label="Vista previa del documento">
+            <div class="preview-heading"><span>VISTA PREVIA</span><span id="preview-size">600 × 360</span></div>
+            <div class="preview-scroll"><div class="stage-wrap" id="stage-wrap"><div class="preview-stage" id="preview-stage"></div></div></div>
+            <div class="preview-status" id="preview-status" role="status"><span class="status-dot"></span> Ejemplo listo para renderizar</div>
+          </section>
+        </div>
+        <div class="compat-note">
+          <span class="compat-icon">≋</span>
+          <div><strong>Una maqueta, no el motor.</strong><p>Este modelo cubre una selección de XML, selectores simples, geometría, grid, texto, color, bordes y bisel. No ejecuta Python, Pygame, callbacks, eventos, imágenes ni canvas. No ofrece paridad completa: el layout y el dibujo pueden diferir del GX1 real. Para ejecutar GX1 se necesita un runtime compatible o un port completo a JavaScript.</p></div>
+          <a href="#page=referencia/zss.md">Ver límites del ZSS <span>→</span></a>
+        </div>
+        <p class="lab-source">Ejemplo visual inspirado en <code>examples/minecraft_inventory/</code>; los archivos originales no se cargan ni se modifican.</p>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
